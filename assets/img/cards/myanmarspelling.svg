@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" role="img" aria-labelledby="title desc">
+<title id="title">Myanmar Spelling</title>
+<desc id="desc">An illustration of searching Burmese spellings across the Myanmar spelling book and supplementary word lists.</desc>
+<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f5f2ff"/><stop offset="1" stop-color="#e9e3ff"/></linearGradient><linearGradient id="accent" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#7658dc"/><stop offset="1" stop-color="#9878f0"/></linearGradient></defs>
+<rect width="1200" height="675" fill="url(#bg)"/>
+<circle cx="1050" cy="80" r="180" fill="#fff" opacity=".32"/>
+<rect x="114" y="72" width="972" height="531" rx="30" fill="#fff" stroke="#e5e0f3" stroke-width="3"/>
+<rect x="114" y="72" width="12" height="531" rx="6" fill="url(#accent)"/>
+<text x="174" y="150" fill="#7658dc" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="700" letter-spacing="3">MYANMAR SPELLING</text>
+<text x="174" y="213" fill="#25213b" font-family="Segoe UI, Arial, sans-serif" font-size="34" font-weight="650">Search the spelling book</text>
+<rect x="174" y="244" width="850" height="72" rx="16" fill="#faf9fd" stroke="#d9d3e9" stroke-width="2"/>
+<circle cx="208" cy="280" r="12" fill="none" stroke="#7658dc" stroke-width="4"/><path d="m217 289 10 10" stroke="#7658dc" stroke-width="4" stroke-linecap="round"/>
+<text x="250" y="291" fill="#4e4961" font-family="Segoe UI, Noto Sans Myanmar, sans-serif" font-size="27">မြန်မာစာလုံးပေါင်း</text>
+<rect x="174" y="345" width="850" height="78" rx="14" fill="#fff" stroke="#eeeaf5" stroke-width="2"/>
+<text x="204" y="394" fill="#25213b" font-family="Segoe UI, Noto Sans Myanmar, sans-serif" font-size="27">မြန်မာစာလုံးပေါင်းသတ်ပုံကျမ်း</text>
+<rect x="817" y="366" width="173" height="34" rx="17" fill="#eee9ff"/><text x="903" y="389" text-anchor="middle" fill="#6748c8" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="600">SPELLING BOOK</text>
+<rect x="174" y="440" width="850" height="65" rx="14" fill="#fff" stroke="#eeeaf5" stroke-width="2"/>
+<text x="204" y="481" fill="#25213b" font-family="Segoe UI, Noto Sans Myanmar, sans-serif" font-size="24">မြန်မာစကား</text>
+<rect x="843" y="455" width="147" height="32" rx="16" fill="#f2effa"/><text x="916" y="477" text-anchor="middle" fill="#756c8a" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="600">WIKTIONARY</text>
+<text x="174" y="552" fill="#777187" font-family="Segoe UI, Arial, sans-serif" font-size="18">Book-first results · word lists · spelling suggestions</text>
+</svg>
