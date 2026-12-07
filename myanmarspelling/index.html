@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Myanmar Spelling — Search the Myanmar spelling book</title>
-<meta name="description" content="Search the Myanmar spelling book in Burmese, see the source of each match, and get spelling suggestions when a word isn't found. A small native Windows app.">
+<title>Myanmar Spelling — spelling-book search for Windows and Android</title>
+<meta name="description" content="Search the Myanmar spelling book in Burmese on Windows and Android, see the source of each match, and get spelling suggestions when a word isn't found. Works offline.">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../assets/css/style.css">
 </head>
@@ -25,12 +25,15 @@
     <div class="icon">📚</div>
     <h1>Myanmar Spelling</h1>
     <p class="tagline">
-      Search the Myanmar spelling book in Burmese, see where each result comes from,
+      Search the Myanmar spelling book in Burmese on Windows and Android, see where each result comes from,
       and get <strong>spelling suggestions</strong> when a word isn't found.
     </p>
     <div class="actions">
       <a class="btn btn-primary" data-dl data-repo="aungkokomm/Myanmar-Spelling" href="https://github.com/aungkokomm/Myanmar-Spelling/releases/latest" target="_blank" rel="noopener">
         ⬇ Download v1.3.1
+      </a>
+      <a class="btn btn-primary" href="https://github.com/aungkokomm/Myanmar-Spelling/releases/download/v1.3.1/MyanmarSpelling-1.3.1.apk" target="_blank" rel="noopener">
+        ⬇ Android APK v1.3.1
       </a>
       <a class="btn btn-ghost" href="https://github.com/aungkokomm/Myanmar-Spelling" target="_blank" rel="noopener">
         View source
@@ -41,9 +44,19 @@
       <span>·</span>
       <span>64-bit Windows</span>
       <span>·</span>
+      <span>Android 8.0+</span>
+      <span>·</span>
       <span>Works offline</span>
       <span>·</span>
       <span>MIT code license</span>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="shot">
+      <img src="../assets/img/myanmarspelling-win.png" alt="Myanmar Spelling on Windows searching မြန်မာ, showing matches from Wiktionary and the word list">
     </div>
   </div>
 </section>
@@ -70,11 +83,25 @@
 
 <section class="section">
   <div class="container">
+    <h2>On Android</h2>
+    <div class="shot compact">
+      <img src="../assets/img/myanmarspelling-android.png" alt="Myanmar Spelling on Android searching မြန်မာ, with a starred result and source tags">
+    </div>
+    <p style="color:var(--muted);max-width:720px">
+      Tap a word to copy it, and tap <strong>☆</strong> to keep a favourite. Select text in another app and share it to Myanmar Spelling,
+      or choose it under <strong>Process text</strong>, to look it up there. The APK is signed for sideloading rather than the Play Store.
+      Favourites, recent words and your own words live in the app's private files directory.
+    </p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
     <h2>Getting started</h2>
     <ul class="checklist">
-      <li><strong>Download and run it.</strong> Get the latest Windows executable from the release page. The word lists are included in the app, so lookup works offline.</li>
+      <li><strong>Download and run it.</strong> Get the Windows executable or the Android APK from the release page. The word lists are included in the app, so lookup works offline.</li>
       <li><strong>Search in Burmese.</strong> Type a spelling to see matching entries and their source labels.</li>
-      <li><strong>Bring it up quickly.</strong> Press <strong>Ctrl+Alt+M</strong> to open or bring the app to the front.</li>
+      <li><strong>Bring it up quickly.</strong> On Windows, press <strong>Ctrl+Alt+M</strong> to open or bring the app to the front. On Android, share text to the app or use <strong>Process text</strong>.</li>
     </ul>
   </div>
 </section>
@@ -85,7 +112,11 @@
     <div class="feature-grid">
       <div class="feature">
         <h4>🪟 Windows</h4>
-        <p>Built as a native 64-bit Windows desktop app. No Visual C++ Redistributable is required.</p>
+        <p>Built as a native 64-bit Windows desktop app. No Visual C++ Redistributable is required. It stays in the system tray and can stay always on top.</p>
+      </div>
+      <div class="feature">
+        <h4>📱 Android</h4>
+        <p>Runs on Android 8.0 and newer. Tap a word to copy it, star favourites, and share or process text from other apps. The APK is signed for sideloading, not the Play Store.</p>
       </div>
       <div class="feature">
         <h4>📚 Word-list notices</h4>
