@@ -76,7 +76,7 @@
 
   .guide-body blockquote {
     border-left: 3px solid var(--accent);
-    background: rgba(124, 95, 232, 0.06);
+    background: var(--accent-soft);
     padding: 12px 18px;
     border-radius: 0 8px 8px 0;
     margin: 16px 0;
@@ -123,7 +123,7 @@
     background: var(--bg-card);
     font-weight: 600;
   }
-  .guide-body tr:nth-child(even) td { background: rgba(0,0,0,0.015); }
+  .guide-body tr:nth-child(even) td { background: var(--table-alt); }
 
   .guide-body img {
     max-width: 100%;
@@ -156,12 +156,13 @@
   }
   .guide-hero p { color: var(--muted); margin-top: 8px; }
 </style>
+  <script src="../../assets/theme.js"></script>
 </head>
 <body>
 
 <header class="site">
   <div class="container">
-    <div class="brand"><a href="../../" style="color:inherit"><img class="avatar" src="https://avatars.githubusercontent.com/u/46736497?s=96" alt="" width="28" height="28"> aungkokomm</a></div>
+    <div class="brand"><a href="../../" style="color:inherit"><img class="avatar" src="../../assets/img/avatar.png" alt="" width="28" height="28"> aungkokomm</a></div>
     <nav class="site">
       <a href="../">← CineLibrary Essentials</a>
       <a href="https://github.com/aungkokomm/CineLibraryEssentials" target="_blank" rel="noopener">GitHub</a>
@@ -289,7 +290,7 @@ Show.S01E01.mkv        "Show - S01E01.mkv"         Show/Season 01/          tvsh
     <table>
       <tr><th>Column</th><th>What it shows</th></tr>
       <tr><td>☑</td><td>Whether this row will be processed when you click Rename Selected. Rows start unchecked: tick the ones you want, or use <strong>Select all</strong> (<code>Ctrl+A</code>).</td></tr>
-      <tr><td><strong>Original</strong></td><td>The filename on disk now. <strong style="color:#c42b1c;text-decoration:line-through">Red strikethrough</strong> marks tokens the parser is removing (<code>1080p</code>, <code>BluRay</code>, <code>x265</code>, release groups). Grey tokens survive into the cleaned name.</td></tr>
+      <tr><td><strong>Original</strong></td><td>The filename on disk now. <strong style="color:var(--danger);text-decoration:line-through">Red strikethrough</strong> marks tokens the parser is removing (<code>1080p</code>, <code>BluRay</code>, <code>x265</code>, release groups). Grey tokens survive into the cleaned name.</td></tr>
       <tr><td>File size</td><td>Right under the original, dimmed. Spot tiny "sample" files at a glance.</td></tr>
       <tr><td><strong>Cleaned</strong></td><td>The proposed new filename. <strong>Editable</strong> - type to override the parser. If an edition is detected (Director's Cut, Extended, IMAX, 4K Remaster, Theatrical, Unrated, Criterion, etc.) a small <strong>chip</strong> appears under the cleaned name. The edition isn't added to the filename itself, but it <em>is</em> written to the NFO so Plex / Kodi can group multiple cuts of the same movie.</td></tr>
       <tr><td><strong>Confidence</strong></td><td>A coloured pill - <em>High</em> (green), <em>Medium</em> (amber), <em>Low</em> (red).</td></tr>
