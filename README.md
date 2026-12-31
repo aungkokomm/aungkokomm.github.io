@@ -2,8 +2,8 @@
 
 Personal landing page for my open-source projects.
 
-Live: https://aungkokomm.github.io/
-
+Live: https://aungkokomm.github.io/ for Apps
+Live: https://aungkokomm.github.io/blog/ for my blog 
 ## Structure
 
 - `index.html` — portfolio landing
