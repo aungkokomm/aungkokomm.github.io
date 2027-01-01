@@ -4,19 +4,6 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Blog</title>
-<meta name="description" content="Native Windows and Android apps and utilities by Aung Ko Ko: Myanmar Spelling, Aryan eBook Library, Ayaan PDF, ThinkPad Toolbox, RightClick+, Bucket, My Notebook, PocketReader, CineLibrary, CineLibrary Essentials, Picasa Portable for Win 11, NetMon, English ⇄ Myanmar Dictionary, AKK Dictionary. Open-source, portable, no telemetry.">
-<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
-<meta property="og:type" content="website">
-<meta property="og:title" content="Aung Ko Ko: Native Windows and Android apps">
-<meta property="og:description" content="Fast, native apps for Windows and Android that respect your files and your privacy. Open source, portable, no telemetry.">
-<meta property="og:url" content="https://aungkokomm.github.io/">
-<meta property="og:image" content="https://aungkokomm.github.io/assets/img/og-home.jpg">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="../assets/css/style.css">
-  <script src="../assets/theme.js"></script>
-
 <!-- Pages Writer blog template: aurora -->
 <style>
 /* Pages Writer blog – shared base */
@@ -43,6 +30,11 @@ a:hover{text-decoration:underline}
 .pw-theme:hover{border-color:var(--pw-accent);transform:translateY(-1px)}
 .pw-theme:focus-visible,.pw-nav a:focus-visible,.pw-brand:focus-visible,.blog-card-title:focus-visible,.blog-back a:focus-visible{outline:2px solid var(--pw-accent);outline-offset:2px}
 .pw-theme svg{width:17px;height:17px;display:block}
+:root{--pw-sun:none;--pw-moon:block}
+:root[data-theme="dark"]{--pw-sun:block;--pw-moon:none}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){--pw-sun:block;--pw-moon:none}
+}
 .pw-ico-sun{display:var(--pw-sun,none)}
 .pw-ico-moon{display:var(--pw-moon,block)}
 .pw-main{flex:1;width:100%}
@@ -55,6 +47,8 @@ a:hover{text-decoration:underline}
 .blog-meta{margin:18px 0 0;display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;font-family:var(--pw-font-head);font-size:14px;color:var(--pw-muted)}
 .blog-meta time{font-variant-numeric:tabular-nums}
 .blog-tag{display:inline-flex;align-items:center;padding:3px 10px;border-radius:999px;border:1px solid var(--pw-border);background:var(--pw-surface);color:var(--pw-muted);font-size:12px;font-weight:650;letter-spacing:.02em;line-height:1.5}
+a.blog-tag{text-decoration:none;transition:border-color .15s,color .15s,background-color .15s}
+a.blog-tag:hover{border-color:var(--pw-accent);color:var(--pw-accent);text-decoration:none}
 .blog-article{font-size:var(--pw-article-size,17.5px);line-height:var(--pw-article-leading,1.78);color:var(--pw-text);overflow-wrap:break-word}
 .blog-article::after{content:"";display:block;clear:both}
 .blog-article>:first-child{margin-top:0}
@@ -98,11 +92,55 @@ a:hover{text-decoration:underline}
 .blog-card-meta{margin:10px 0 0;display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-family:var(--pw-font-head);font-size:13px;color:var(--pw-muted)}
 .blog-card-excerpt{margin:12px 0 0;color:var(--pw-muted);font-size:15.5px;line-height:1.65}
 .blog-empty{padding:36px;border:1px dashed var(--pw-border);border-radius:var(--pw-card-radius,18px);color:var(--pw-muted);text-align:center}
+.blog-card[hidden]{display:none}
+.pw-filter{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin:-18px 0 26px;padding:10px 14px;border:1px solid var(--pw-border);border-radius:10px;background:var(--pw-surface-2);font-family:var(--pw-font-head);font-size:13px;color:var(--pw-muted)}
+.pw-filter[hidden]{display:none}
+.pw-filter strong{color:var(--pw-text)}
+.pw-filter-clear{padding:4px 11px;border:1px solid var(--pw-border);border-radius:999px;background:var(--pw-surface);color:var(--pw-text);font:inherit;font-size:12px;font-weight:650;cursor:pointer}
+.pw-filter-clear:hover{border-color:var(--pw-accent);color:var(--pw-accent)}
+
+/* Two-column reading layout with blog sidebar */
+.pw-layout{width:100%;max-width:1128px;margin:0 auto;padding:48px 24px 76px;display:grid;grid-template-columns:minmax(0,1fr) 272px;gap:48px;align-items:start}
+.pw-content-col{min-width:0}
+.pw-layout .pw-post,.pw-layout .pw-index{max-width:none;margin:0;padding:0;overflow-wrap:break-word}
+.pw-layout .pw-post{padding-top:4px}
+.pw-sidebar{position:sticky;top:88px;display:flex;flex-direction:column;gap:14px;min-width:0}
+.pw-side-cta{display:flex;align-items:center;gap:11px;padding:13px 15px;border:1px solid var(--pw-border);border-radius:var(--pw-radius,14px);background:var(--pw-surface);color:var(--pw-text);text-decoration:none;transition:transform .16s ease,border-color .16s ease,box-shadow .16s ease}
+.pw-side-cta:hover{text-decoration:none;border-color:var(--pw-accent);transform:translateY(-1px)}
+.pw-side-cta-ico{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;flex:none;border-radius:9px;background:var(--pw-accent);color:var(--pw-on-accent);font-size:15px;font-weight:700;line-height:1}
+.pw-side-cta-text{display:flex;flex-direction:column;min-width:0;line-height:1.25}
+.pw-side-cta-label{font-family:var(--pw-font-head);font-size:13.5px;font-weight:700;color:var(--pw-text);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pw-side-cta-name{font-size:11.5px;color:var(--pw-muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pw-side-card{padding:15px 16px;border:1px solid var(--pw-border);border-radius:var(--pw-radius,14px);background:var(--pw-surface);min-width:0}
+.pw-side-title{margin:0 0 10px;font-family:var(--pw-font-head);font-size:11px;font-weight:750;letter-spacing:.13em;text-transform:uppercase;color:var(--pw-muted)}
+.pw-side-links,.pw-side-posts{list-style:none;margin:0;padding:0}
+.pw-side-links li+li{margin-top:4px}
+.pw-side-links a{display:block;padding:5px 8px;margin:0 -8px;border-radius:8px;font-family:var(--pw-font-head);font-size:13.5px;font-weight:600;color:var(--pw-text);text-decoration:none}
+.pw-side-links a:hover{background:var(--pw-surface-2);color:var(--pw-text);text-decoration:none}
+.pw-side-links a[aria-current="page"]{background:var(--pw-surface-2);color:var(--pw-accent)}
+.pw-side-posts li{padding:8px 0;border-top:1px solid var(--pw-border)}
+.pw-side-posts li:first-child{border-top:0;padding-top:0}
+.pw-side-posts li:last-child{padding-bottom:0}
+.pw-side-posts a{display:block;font-family:var(--pw-font-head);font-size:13.5px;font-weight:600;line-height:1.35;color:var(--pw-text);text-decoration:none;overflow-wrap:anywhere}
+.pw-side-posts a:hover{color:var(--pw-accent);text-decoration:none}
+.pw-side-posts time{display:block;margin-top:3px;font-size:11.5px;color:var(--pw-muted)}
+.pw-side-taglist{display:flex;flex-wrap:wrap;gap:6px}
+.pw-side-tag{display:inline-flex;align-items:center;padding:3px 9px;border:1px solid var(--pw-border);border-radius:999px;background:var(--pw-surface-2);color:var(--pw-muted);font-family:var(--pw-font-head);font-size:11.5px;font-weight:600;line-height:1.5;text-decoration:none}
+.pw-side-tag:hover{border-color:var(--pw-accent);color:var(--pw-accent);text-decoration:none}
+.pw-side-about{display:flex;align-items:flex-start;gap:10px}
+.pw-side-about p{margin:0;font-size:12.5px;line-height:1.55;color:var(--pw-muted)}
+.pw-side-about strong{color:var(--pw-text);font-weight:650}
+.pw-side-mark{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;flex:none;border-radius:8px;background:var(--pw-surface-2);color:var(--pw-text);font-family:var(--pw-font-head);font-size:12px;font-weight:800}
+.pw-side-cta:focus-visible,.pw-side-links a:focus-visible,.pw-side-posts a:focus-visible,.pw-side-tag:focus-visible,.blog-tag:focus-visible,.pw-filter-clear:focus-visible{outline:2px solid var(--pw-accent);outline-offset:2px}
+@media (max-width:960px){
+  .pw-layout{grid-template-columns:minmax(0,1fr);gap:32px;padding:34px 20px 60px}
+  .pw-sidebar{position:static;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));align-items:start;gap:12px}
+  .pw-side-cta{grid-column:1/-1}
+}
 @media (max-width:640px){
   body{font-size:16px}
   .pw-header-in{padding:8px 16px;min-height:58px;gap:10px}
-  .pw-post{padding:36px 18px 56px}
-  .pw-index{padding:36px 18px 64px}
+  .pw-layout{padding:26px 16px 52px;gap:28px}
   .blog-card{padding:20px}
   .pw-footer-in{padding:18px 16px}
   .pw-index-head{margin-bottom:26px}
@@ -181,15 +219,50 @@ body{background-color:var(--pw-bg);background-image:radial-gradient(900px 480px 
 .blog-article pre{border-radius:16px;backdrop-filter:blur(8px)}
 .blog-article th,.blog-article td{border-color:var(--pw-border)}
 .pw-footer{background:linear-gradient(180deg,transparent,color-mix(in srgb,var(--pw-accent) 5%,transparent))}
+/* Sidebar */
+.pw-side-cta{border-radius:18px;background:linear-gradient(135deg,color-mix(in srgb,var(--pw-accent) 14%,var(--pw-surface)),var(--pw-surface) 65%);box-shadow:var(--pw-shadow);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.pw-side-cta:hover{border-color:var(--pw-accent);box-shadow:var(--pw-shadow-hover)}
+.pw-side-cta-ico{border-radius:50%;background:linear-gradient(135deg,#7c6cff,#3d9bff);color:#fff;box-shadow:0 6px 14px -6px rgba(90,70,230,.8)}
+.pw-side-card{border-radius:18px;background:var(--pw-surface);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:var(--pw-shadow)}
+.pw-side-title{color:var(--pw-accent)}
+.pw-side-links a[aria-current="page"]{background:color-mix(in srgb,var(--pw-accent) 13%,transparent);color:var(--pw-accent)}
+.pw-side-tag{background:color-mix(in srgb,var(--pw-accent) 10%,transparent);border-color:var(--pw-border);color:var(--pw-text)}
+.pw-side-tag:hover{background:var(--pw-accent);color:var(--pw-on-accent);border-color:var(--pw-accent)}
+.pw-side-mark{border-radius:50%;background:linear-gradient(135deg,#7c6cff,#3d9bff);color:#fff}
 
 </style>
+
+<script>try{var t=localStorage.getItem('pw-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
 </head>
-<body class="landing" data-pw-template="aurora"<main class="blog-index">
-  <div class="blog-narrow">
-    <header class="blog-index-head">
-      <h1>Blog</h1>
-    </header>
-        <ul class="blog-list">
+<body data-pw-template="aurora">
+<a class="pw-skip" href="#pw-content">Skip to content</a>
+<header class="pw-header">
+  <div class="pw-header-in">
+    <a class="pw-brand" href="../">
+      <span class="pw-brand-mark" aria-hidden="true">A</span>
+      <span class="pw-brand-name">Aung Ko Ko: Native Windows and Android apps</span>
+    </a>
+    <nav class="pw-nav" aria-label="Site">
+      <a class="pw-nav-home" href="../">Main site</a>
+      <a href="./" aria-current="page">Blog</a>
+      <button type="button" class="pw-theme" id="pw-theme" aria-label="Switch color theme" title="Switch color theme">
+        <svg class="pw-ico-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+        <svg class="pw-ico-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      </button>
+    </nav>
+  </div>
+</header>
+<main class="pw-main" id="pw-content">
+<div class="pw-layout pw-layout-index">
+  <div class="pw-content-col">
+    <div class="pw-index">
+      <header class="pw-index-head">
+        <p class="pw-kicker">Writing</p>
+        <h1>Blog</h1>
+        <p class="pw-index-sub">Notes and articles from Aung Ko Ko: Native Windows and Android apps.</p>
+      </header>
+      <div class="pw-filter" id="pw-filter" role="status" aria-live="polite" hidden><span>Showing posts tagged <strong id="pw-filter-tag"></strong></span><button type="button" class="pw-filter-clear" id="pw-filter-clear">Show all posts</button></div>
+      <ul class="blog-list">
         <li class="blog-card">
           <a class="blog-card-title" href="ayaan-pdf-and-the-engineering-of-in-place-complex-script-pdf-edi/">Ayaan PDF and the Engineering of In-Place Complex Script PDF Editing</a>
           <p class="blog-card-meta"><time datetime="2026-12-31T16:41:03+06:30">Dec 31, 2026</time></p>
@@ -200,8 +273,78 @@ body{background-color:var(--pw-bg);background-image:radial-gradient(900px 480px 
           <p class="blog-card-meta"><time datetime="2026-12-31T16:35:29+06:30">Dec 31, 2026</time></p>
           <p class="blog-card-excerpt">CineLibrary Essentials: The Problem I Didn’t Know I Had How helping a friend organize thousands of movies led me to build a tool that became part of my own workflow. I didn’t plan…</p>
         </li>
-        </ul>
+      </ul>
+      <p class="blog-empty" id="pw-none" hidden>No posts with this tag.</p>
+    </div>
+  </div>
+  <aside class="pw-sidebar" aria-label="Blog sidebar">
+    <a class="pw-side-cta" href="../">
+      <span class="pw-side-cta-ico" aria-hidden="true">←</span>
+      <span class="pw-side-cta-text"><span class="pw-side-cta-label">Back to main site</span><span class="pw-side-cta-name">Aung Ko Ko: Native Windows and Android apps</span></span>
+    </a>
+    <nav class="pw-side-card pw-side-nav" aria-label="Blog">
+      <p class="pw-side-title">Blog</p>
+      <ul class="pw-side-links">
+        <li><a href="./" aria-current="page">All posts</a></li>
+      </ul>
+    </nav>
+    <section class="pw-side-card pw-side-recent" aria-label="Recent posts">
+      <p class="pw-side-title">Recent posts</p>
+      <ol class="pw-side-posts">
+        <li><a href="./ayaan-pdf-and-the-engineering-of-in-place-complex-script-pdf-edi/">Ayaan PDF and the Engineering of In-Place Complex Script PDF Editing</a><time datetime="2026-12-31T16:41:03+06:30">Dec 31, 2026</time></li>
+        <li><a href="./cinelibrary-essentials-the-problem-i-didn-t-know-i-had/">CineLibrary Essentials: The Problem I Didn’t Know I Had</a><time datetime="2026-12-31T16:35:29+06:30">Dec 31, 2026</time></li>
+      </ol>
+    </section>
+    <div class="pw-side-card pw-side-about">
+      <span class="pw-side-mark" aria-hidden="true">A</span>
+      <p>Notes and articles from <strong>Aung Ko Ko: Native Windows and Android apps</strong>.</p>
+    </div>
+  </aside>
   </div>
 </main>
+<footer class="pw-footer">
+  <div class="pw-footer-in">
+    <span>© 2027 Aung Ko Ko: Native Windows and Android apps</span>
+    <nav aria-label="Footer"><a href="../">Home</a> · <a href="./">Blog</a></nav>
+  </div>
+</footer>
+<script>
+(function(){var b=document.getElementById('pw-theme');if(!b)return;b.addEventListener('click',function(){var r=document.documentElement;var cur=r.getAttribute('data-theme');var dark=cur==='dark'||cur==='light'?cur==='dark':!!(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches);var next=dark?'light':'dark';r.setAttribute('data-theme',next);try{localStorage.setItem('pw-theme',next)}catch(e){}b.setAttribute('aria-label',next==='dark'?'Switch to light theme':'Switch to dark theme')})})();
+</script>
+<script>
+(function(){
+  var cards=Array.prototype.slice.call(document.querySelectorAll('.blog-list .blog-card'));
+  var bar=document.getElementById('pw-filter');
+  var label=document.getElementById('pw-filter-tag');
+  var clear=document.getElementById('pw-filter-clear');
+  var none=document.getElementById('pw-none');
+  if(!bar||!label||!clear||!cards.length)return;
+  function currentTag(){
+    var m=/[#&]tag=([^&]+)/.exec(location.hash||'');
+    if(!m)return '';
+    try{return decodeURIComponent(m[1]).trim().toLowerCase()}catch(e){return ''}
+  }
+  function apply(){
+    var t=currentTag();
+    var shown=0;
+    for(var i=0;i<cards.length;i++){
+      var card=cards[i];
+      var tags=(card.getAttribute('data-pw-tags')||'').split(',').map(function(s){return s.trim().toLowerCase()});
+      var ok=!t||tags.indexOf(t)!==-1;
+      card.hidden=!ok;
+      if(ok)shown++;
+    }
+    if(t){label.textContent='#'+t;bar.classList.add('on');bar.hidden=false}
+    else{bar.classList.remove('on');bar.hidden=true}
+    if(none)none.hidden=!(t&&shown===0);
+  }
+  clear.addEventListener('click',function(){
+    if(history.replaceState){history.replaceState(null,'',location.pathname+location.search)}else{location.hash=''}
+    apply();
+  });
+  window.addEventListener('hashchange',apply);
+  apply();
+})();
+</script>
 </body>
 </html>
