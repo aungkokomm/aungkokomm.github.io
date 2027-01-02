@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pages Writer — A desktop writing studio for GitHub Pages</title>
+<meta name="description" content="Pages Writer is a native Windows desktop app for writing, previewing and publishing articles to GitHub Pages. Rich-text editing, live preview in your real site theme, six blog designs, local drafts, and one-commit publishing. Free, open source, no telemetry.">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/style.css">
+  <script src="../assets/theme.js"></script>
+</head>
+<body>
+
+<header class="site">
+  <div class="container">
+    <div class="brand"><a href="../" style="color:inherit"><img class="avatar" src="../assets/img/avatar.png" alt="" width="28" height="28"> aungkokomm</a></div>
+    <nav class="site">
+      <a href="../">← Projects</a><a href="../blog/">Blog</a>
+      <a href="https://github.com/aungkokomm/PagesWriter" target="_blank" rel="noopener">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<section class="project-hero">
+  <div class="container">
+    <div class="icon">✍️</div>
+    <h1>Pages Writer</h1>
+    <p class="tagline">
+      A native Windows desktop app for writing, previewing and publishing articles to
+      <strong>GitHub Pages</strong>. Write in a clean rich-text editor, preview in your real site
+      theme, and publish straight to GitHub — no browser tabs, no Markdown pipeline, no
+      copy-pasting HTML into GitHub.
+    </p>
+    <div class="actions">
+      <a class="btn btn-primary" data-dl data-repo="aungkokomm/PagesWriter" href="https://github.com/aungkokomm/PagesWriter/releases/latest" target="_blank" rel="noopener">
+        ⬇ Download v0.1.0
+      </a>
+      <a class="btn btn-ghost" href="https://github.com/aungkokomm/PagesWriter" target="_blank" rel="noopener">
+        View source
+      </a>
+    </div>
+    <div class="meta-row">
+      <span>Rust</span>
+      <span>·</span>
+      <span>Windows 10 &amp; 11 (64-bit)</span>
+      <span>·</span>
+      <span>WebView2</span>
+      <span>·</span>
+      <span>Per-user install</span>
+      <span>·</span>
+      <span>MIT licensed</span>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="shot">
+      <img src="../assets/img/pageswriter.png"
+           alt="Pages Writer connected to a GitHub Pages site, showing the Start writing screen and how publishing works">
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <h2>What it does</h2>
+    <div class="feature-grid">
+      <div class="feature">
+        <h4>✍️ Rich-text editing</h4>
+        <p>Headings, bold, italic, strike, lists, quotes, links, tables, code blocks and images. Insert, drag or paste images, then resize, align and add alt text. Pasted content is cleaned to semantic markup, so copied colors and backgrounds never fight your blog design.</p>
+      </div>
+      <div class="feature">
+        <h4>👁 Live preview</h4>
+        <p>See the article in the real site theme, or in the chosen blog design for the app-managed blog section, with your draft title, date, tags and images filled in. Switch between light and dark mode before publishing.</p>
+      </div>
+      <div class="feature">
+        <h4>💾 Drafts that survive</h4>
+        <p>Everything is saved locally as you write, including images. Close the app, reboot, come back later and pick up where you left off. Full Unicode support, including Myanmar script.</p>
+      </div>
+      <div class="feature">
+        <h4>🔐 GitHub sign-in</h4>
+        <p>Sign in with the OAuth device flow or paste a personal access token. The token is stored in Windows Credential Manager, never in a plain-text file.</p>
+      </div>
+      <div class="feature">
+        <h4>🧩 Bring your own site</h4>
+        <p>Plain static HTML sites get an app-managed <strong>blog/</strong> section with a generated index and a Blog link in the navigation. Jekyll, Hugo and Markdown sites get Markdown posts with matching front matter in the site's own posts folder.</p>
+      </div>
+      <div class="feature">
+        <h4>🚀 Safe publishing</h4>
+        <p>Create, update and delete articles in a single commit. Remote edits are checked for conflicts and overwritten only after an explicit confirmation. Existing articles keep their original shell, front matter and unrelated files.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <h2>Six blog designs</h2>
+    <p style="color:var(--muted);max-width:820px">
+      Every design is self-contained with inline styles, a light and dark theme toggle, a
+      reading column, a sidebar with a link back to your main site, recent posts and clickable
+      tags, and a responsive layout that stacks cleanly on mobile. Already have posts?
+      <strong>Apply to existing posts</strong> rebuilds them with the new design, leaving
+      hand-written pages untouched.
+    </p>
+    <div class="shot">
+      <img src="../assets/img/pageswriter-designs.png"
+           alt="Pages Writer Settings showing the six blog designs: Aurora, Editorial, Minimal, Terminal, Magazine and Pop" loading="lazy">
+    </div>
+    <ul class="checklist">
+      <li><strong>Aurora</strong> — soft gradients, frosted cards and a calm modern rhythm.</li>
+      <li><strong>Editorial</strong> — warm paper, serif headlines and a classic magazine column.</li>
+      <li><strong>Minimal</strong> — generous whitespace, crisp type and hairline rules.</li>
+      <li><strong>Terminal</strong> — monospace type, prompt marks and a developer's logbook.</li>
+      <li><strong>Magazine</strong> — bold display type, color blocks and a featured story grid.</li>
+      <li><strong>Pop</strong> — playful color, thick outlines and punchy offset shadows.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <h2>How it works</h2>
+    <ul class="checklist">
+      <li><strong>Connect your repository.</strong> Pages Writer inspects the tree, config files and Pages settings, then shows what it found before anything changes.</li>
+      <li><strong>Write or edit.</strong> Open an existing article or start a new one. Existing Markdown and HTML articles keep their own shell and front matter when edited.</li>
+      <li><strong>Preview and publish.</strong> A publish, update or delete is one commit on the site's branch. Conflicts with remote edits are detected and can be retried only after confirmation.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <h2>Good to know</h2>
+    <div class="feature-grid">
+      <div class="feature">
+        <h4>📥 Simple per-user install</h4>
+        <p>Runs the installer from the latest release: no admin rights and no UAC prompt. It needs 64-bit Windows 10 or 11 and the Microsoft Edge WebView2 Runtime. It isn't code-signed, so if SmartScreen warns you, click <em>More info</em>, then <em>Run anyway</em>.</p>
+      </div>
+      <div class="feature">
+        <h4>🔑 Your token stays yours</h4>
+        <p>The simplest sign-in is a personal access token with repository access. The token is kept in Windows Credential Manager and only talks to the GitHub API from your PC.</p>
+      </div>
+      <div class="feature">
+        <h4>🔒 No telemetry, local drafts</h4>
+        <p>Pages Writer has no server of its own. Drafts and settings live in <strong>%APPDATA%\PagesWriter\</strong>, and it allows one running instance at a time.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="site">
+  <div class="container">
+    <div>© 2026 Aung Ko Ko · MIT licensed</div>
+    <div><a href="https://github.com/aungkokomm/PagesWriter" target="_blank" rel="noopener">github.com/aungkokomm/PagesWriter</a></div>
+  </div>
+</footer>
+
+<!-- Version + download auto-refresh from GitHub Releases — see assets/release.js -->
+<script src="../assets/release.js"></script>
+
+</body>
+</html>
