@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>App journey of 2026</title>
+<!-- Pages Writer blog template: aurora -->
+<style>
+/* Pages Writer blog – shared base */
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;min-height:100vh;display:flex;flex-direction:column;background:var(--pw-bg);color:var(--pw-text);font-family:var(--pw-font-body);font-size:17px;line-height:1.7;text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased;transition:background-color .2s ease,color .2s ease}
+::selection{background:var(--pw-accent);color:var(--pw-on-accent)}
+img{max-width:100%;height:auto}
+a{color:var(--pw-accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.pw-skip{position:fixed;left:12px;top:-70px;z-index:50;padding:10px 16px;border-radius:10px;background:var(--pw-text);color:var(--pw-bg);font-family:var(--pw-font-head);font-weight:650;font-size:14px;transition:top .15s}
+.pw-skip:focus{top:12px;text-decoration:none}
+.pw-header{position:sticky;top:0;z-index:20;background:var(--pw-header-bg,var(--pw-bg));border-bottom:1px solid var(--pw-border);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.pw-header-in{max-width:1080px;margin:0 auto;min-height:66px;padding:10px 24px;display:flex;align-items:center;justify-content:space-between;gap:18px}
+.pw-brand{display:inline-flex;align-items:center;gap:10px;color:var(--pw-text);font-family:var(--pw-font-head);font-weight:750;font-size:18px;letter-spacing:-.01em;line-height:1.2;text-decoration:none;min-width:0}
+.pw-brand:hover{text-decoration:none;color:var(--pw-text)}
+.pw-brand-name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pw-brand-mark{width:28px;height:28px;flex:none;display:inline-flex;align-items:center;justify-content:center;border-radius:9px;background:var(--pw-mark-bg,linear-gradient(135deg,var(--pw-accent),var(--pw-accent-2)));color:var(--pw-on-accent);font-family:var(--pw-font-head);font-size:13px;font-weight:800;line-height:1;box-shadow:var(--pw-mark-shadow,none)}
+.pw-nav{display:flex;align-items:center;gap:4px;flex:none;font-family:var(--pw-font-head);font-size:14.5px;font-weight:600}
+.pw-nav a{padding:7px 12px;border-radius:9px;color:var(--pw-muted);text-decoration:none;transition:color .15s,background-color .15s}
+.pw-nav a:hover{color:var(--pw-text);background:var(--pw-surface-2);text-decoration:none}
+.pw-nav a[aria-current="page"]{color:var(--pw-text);background:var(--pw-surface-2)}
+.pw-theme{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;margin-left:4px;padding:0;border:1px solid var(--pw-border);border-radius:10px;background:var(--pw-surface);color:var(--pw-text);cursor:pointer;transition:border-color .15s,transform .15s,background-color .15s}
+.pw-theme:hover{border-color:var(--pw-accent);transform:translateY(-1px)}
+.pw-theme:focus-visible,.pw-nav a:focus-visible,.pw-brand:focus-visible,.blog-card-title:focus-visible,.blog-back a:focus-visible{outline:2px solid var(--pw-accent);outline-offset:2px}
+.pw-theme svg{width:17px;height:17px;display:block}
+:root{--pw-sun:none;--pw-moon:block}
+:root[data-theme="dark"]{--pw-sun:block;--pw-moon:none}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){--pw-sun:block;--pw-moon:none}
+}
+.pw-ico-sun{display:var(--pw-sun,none)}
+.pw-ico-moon{display:var(--pw-moon,block)}
+.pw-main{flex:1;width:100%}
+.pw-post{max-width:760px;margin:0 auto;padding:58px 24px 76px}
+.pw-index{max-width:1000px;margin:0 auto;padding:58px 24px 84px}
+.pw-kicker{margin:0 0 14px;font-family:var(--pw-font-head);font-size:12.5px;font-weight:700;letter-spacing:.13em;text-transform:uppercase;color:var(--pw-accent)}
+.pw-kicker a{color:inherit;text-decoration:none}
+.blog-post-head{margin-bottom:32px}
+.blog-post-head h1{font-family:var(--pw-font-head);font-size:clamp(34px,6vw,56px);line-height:1.09;letter-spacing:-.03em;font-weight:800;margin:0;color:var(--pw-text);overflow-wrap:anywhere}
+.blog-meta{margin:18px 0 0;display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;font-family:var(--pw-font-head);font-size:14px;color:var(--pw-muted)}
+.blog-meta time{font-variant-numeric:tabular-nums}
+.blog-tag{display:inline-flex;align-items:center;padding:3px 10px;border-radius:999px;border:1px solid var(--pw-border);background:var(--pw-surface);color:var(--pw-muted);font-size:12px;font-weight:650;letter-spacing:.02em;line-height:1.5}
+a.blog-tag{text-decoration:none;transition:border-color .15s,color .15s,background-color .15s}
+a.blog-tag:hover{border-color:var(--pw-accent);color:var(--pw-accent);text-decoration:none}
+.blog-article{font-size:var(--pw-article-size,17.5px);line-height:var(--pw-article-leading,1.78);color:var(--pw-text);overflow-wrap:break-word}
+.blog-article::after{content:"";display:block;clear:both}
+.blog-article>:first-child{margin-top:0}
+.blog-article>:last-child{margin-bottom:0}
+.blog-article p{margin:0 0 1.2em}
+.blog-article h2,.blog-article h3,.blog-article h4{font-family:var(--pw-font-head);color:var(--pw-text);font-weight:750;line-height:1.22;letter-spacing:-.02em;margin:1.7em 0 .6em}
+.blog-article h2{font-size:1.65em}
+.blog-article h3{font-size:1.32em}
+.blog-article h4{font-size:1.12em}
+.blog-article a{color:var(--pw-accent);text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:3px}
+.blog-article a:hover{color:var(--pw-accent-2)}
+.blog-article ul,.blog-article ol{margin:0 0 1.2em;padding-left:1.5em}
+.blog-article li{margin:.35em 0}
+.blog-article li::marker{color:var(--pw-accent)}
+.blog-article blockquote{margin:0 0 1.3em;padding:6px 0 6px 22px;border-left:3px solid var(--pw-accent);color:var(--pw-muted);font-size:1.06em}
+.blog-article blockquote p:last-child{margin-bottom:0}
+.blog-article img{max-width:100%;height:auto;border-radius:var(--pw-img-radius,12px);box-shadow:var(--pw-img-shadow,none)}
+.blog-article hr{border:0;height:1px;background:var(--pw-border);margin:2.2em 0}
+.blog-article code{font-family:var(--pw-font-mono);font-size:.88em;background:var(--pw-code-bg,var(--pw-surface-2));color:var(--pw-code-text,var(--pw-text));padding:2px 6px;border-radius:6px;border:1px solid var(--pw-border)}
+.blog-article pre{margin:0 0 1.3em;padding:18px 20px;background:var(--pw-pre-bg,var(--pw-surface));border:1px solid var(--pw-border);border-radius:var(--pw-radius,14px);overflow-x:auto;line-height:1.6;font-size:14px;box-shadow:var(--pw-pre-shadow,none)}
+.blog-article pre code{padding:0;border:0;background:none;font-size:inherit;color:inherit}
+.blog-article table{width:100%;border-collapse:collapse;margin:0 0 1.3em;font-size:.92em;font-family:var(--pw-font-head)}
+.blog-article th,.blog-article td{border:1px solid var(--pw-border);padding:9px 13px;text-align:left;vertical-align:top}
+.blog-article th{background:var(--pw-surface-2);font-weight:700}
+.blog-article tbody tr:nth-child(even){background:var(--pw-table-alt,transparent)}
+.blog-back{margin:44px 0 0;padding-top:22px;border-top:1px solid var(--pw-border);font-family:var(--pw-font-head);font-size:14px;font-weight:650}
+.blog-back a{color:var(--pw-muted);text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+.blog-back a:hover{color:var(--pw-accent)}
+.pw-footer{border-top:1px solid var(--pw-border);font-family:var(--pw-font-head);font-size:13.5px;color:var(--pw-muted)}
+.pw-footer-in{max-width:1080px;margin:0 auto;padding:22px 24px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}
+.pw-footer a{color:var(--pw-muted);text-decoration:none}
+.pw-footer a:hover{color:var(--pw-accent)}
+.pw-index-head{margin-bottom:38px}
+.pw-index-head h1{font-family:var(--pw-font-head);font-size:clamp(40px,7vw,68px);line-height:1.02;letter-spacing:-.035em;font-weight:800;margin:0;color:var(--pw-text)}
+.pw-index-sub{margin:14px 0 0;color:var(--pw-muted);font-family:var(--pw-font-head);font-size:15px}
+.blog-list{list-style:none;margin:0;padding:0;display:grid;gap:18px}
+.blog-card{position:relative;padding:26px 28px;border:1px solid var(--pw-border);border-radius:var(--pw-card-radius,18px);background:var(--pw-card-bg,var(--pw-surface));box-shadow:var(--pw-shadow);transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease}
+.blog-card:hover{transform:translateY(-3px);box-shadow:var(--pw-shadow-hover);border-color:var(--pw-card-hover-border,var(--pw-accent))}
+.blog-card-title{display:inline-block;font-family:var(--pw-font-head);font-size:var(--pw-card-title-size,21px);line-height:1.3;font-weight:750;letter-spacing:-.02em;color:var(--pw-text);text-decoration:none}
+.blog-card-title:hover{color:var(--pw-accent);text-decoration:none}
+.blog-card-meta{margin:10px 0 0;display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-family:var(--pw-font-head);font-size:13px;color:var(--pw-muted)}
+.blog-card-excerpt{margin:12px 0 0;color:var(--pw-muted);font-size:15.5px;line-height:1.65}
+.blog-empty{padding:36px;border:1px dashed var(--pw-border);border-radius:var(--pw-card-radius,18px);color:var(--pw-muted);text-align:center}
+.blog-card[hidden]{display:none}
+.pw-filter{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin:-18px 0 26px;padding:10px 14px;border:1px solid var(--pw-border);border-radius:10px;background:var(--pw-surface-2);font-family:var(--pw-font-head);font-size:13px;color:var(--pw-muted)}
+.pw-filter[hidden]{display:none}
+.pw-filter strong{color:var(--pw-text)}
+.pw-filter-clear{padding:4px 11px;border:1px solid var(--pw-border);border-radius:999px;background:var(--pw-surface);color:var(--pw-text);font:inherit;font-size:12px;font-weight:650;cursor:pointer}
+.pw-filter-clear:hover{border-color:var(--pw-accent);color:var(--pw-accent)}
+
+/* Two-column reading layout with blog sidebar */
+.pw-layout{width:100%;max-width:1128px;margin:0 auto;padding:48px 24px 76px;display:grid;grid-template-columns:minmax(0,1fr) 272px;gap:48px;align-items:start}
+.pw-content-col{min-width:0}
+.pw-layout .pw-post,.pw-layout .pw-index{max-width:none;margin:0;padding:0;overflow-wrap:break-word}
+.pw-layout .pw-post{padding-top:4px}
+.pw-sidebar{position:sticky;top:88px;display:flex;flex-direction:column;gap:14px;min-width:0}
+.pw-side-cta{display:flex;align-items:center;gap:11px;padding:13px 15px;border:1px solid var(--pw-border);border-radius:var(--pw-radius,14px);background:var(--pw-surface);color:var(--pw-text);text-decoration:none;transition:transform .16s ease,border-color .16s ease,box-shadow .16s ease}
+.pw-side-cta:hover{text-decoration:none;border-color:var(--pw-accent);transform:translateY(-1px)}
+.pw-side-cta-ico{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;flex:none;border-radius:9px;background:var(--pw-accent);color:var(--pw-on-accent);font-size:15px;font-weight:700;line-height:1}
+.pw-side-cta-text{display:flex;flex-direction:column;min-width:0;line-height:1.25}
+.pw-side-cta-label{font-family:var(--pw-font-head);font-size:13.5px;font-weight:700;color:var(--pw-text);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pw-side-cta-name{font-size:11.5px;color:var(--pw-muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pw-side-card{padding:15px 16px;border:1px solid var(--pw-border);border-radius:var(--pw-radius,14px);background:var(--pw-surface);min-width:0}
+.pw-side-title{margin:0 0 10px;font-family:var(--pw-font-head);font-size:11px;font-weight:750;letter-spacing:.13em;text-transform:uppercase;color:var(--pw-muted)}
+.pw-side-links,.pw-side-posts{list-style:none;margin:0;padding:0}
+.pw-side-links li+li{margin-top:4px}
+.pw-side-links a{display:block;padding:5px 8px;margin:0 -8px;border-radius:8px;font-family:var(--pw-font-head);font-size:13.5px;font-weight:600;color:var(--pw-text);text-decoration:none}
+.pw-side-links a:hover{background:var(--pw-surface-2);color:var(--pw-text);text-decoration:none}
+.pw-side-links a[aria-current="page"]{background:var(--pw-surface-2);color:var(--pw-accent)}
+.pw-side-posts li{padding:8px 0;border-top:1px solid var(--pw-border)}
+.pw-side-posts li:first-child{border-top:0;padding-top:0}
+.pw-side-posts li:last-child{padding-bottom:0}
+.pw-side-posts a{display:block;font-family:var(--pw-font-head);font-size:13.5px;font-weight:600;line-height:1.35;color:var(--pw-text);text-decoration:none;overflow-wrap:anywhere}
+.pw-side-posts a:hover{color:var(--pw-accent);text-decoration:none}
+.pw-side-posts time{display:block;margin-top:3px;font-size:11.5px;color:var(--pw-muted)}
+.pw-side-taglist{display:flex;flex-wrap:wrap;gap:6px}
+.pw-side-tag{display:inline-flex;align-items:center;padding:3px 9px;border:1px solid var(--pw-border);border-radius:999px;background:var(--pw-surface-2);color:var(--pw-muted);font-family:var(--pw-font-head);font-size:11.5px;font-weight:600;line-height:1.5;text-decoration:none}
+.pw-side-tag:hover{border-color:var(--pw-accent);color:var(--pw-accent);text-decoration:none}
+.pw-side-about{display:flex;align-items:flex-start;gap:10px}
+.pw-side-about p{margin:0;font-size:12.5px;line-height:1.55;color:var(--pw-muted)}
+.pw-side-about strong{color:var(--pw-text);font-weight:650}
+.pw-side-mark{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;flex:none;border-radius:8px;background:var(--pw-surface-2);color:var(--pw-text);font-family:var(--pw-font-head);font-size:12px;font-weight:800}
+.pw-side-cta:focus-visible,.pw-side-links a:focus-visible,.pw-side-posts a:focus-visible,.pw-side-tag:focus-visible,.blog-tag:focus-visible,.pw-filter-clear:focus-visible{outline:2px solid var(--pw-accent);outline-offset:2px}
+@media (max-width:960px){
+  .pw-layout{grid-template-columns:minmax(0,1fr);gap:32px;padding:34px 20px 60px}
+  .pw-sidebar{position:static;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));align-items:start;gap:12px}
+  .pw-side-cta{grid-column:1/-1}
+}
+@media (max-width:640px){
+  body{font-size:16px}
+  .pw-header-in{padding:8px 16px;min-height:58px;gap:10px}
+  .pw-layout{padding:26px 16px 52px;gap:28px}
+  .blog-card{padding:20px}
+  .pw-footer-in{padding:18px 16px}
+  .pw-index-head{margin-bottom:26px}
+  .pw-nav a{padding:6px 8px}
+  .pw-brand{font-size:16px;gap:8px}
+  .pw-brand-mark{width:24px;height:24px;border-radius:7px;font-size:12px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}
+}
+
+/* Aurora */
+:root{
+  color-scheme:light;
+  --pw-bg:#f5f4ff;--pw-surface:rgba(255,255,255,.82);--pw-surface-2:#eceaff;
+  --pw-text:#18163a;--pw-muted:#64628a;--pw-accent:#6d5ce7;--pw-accent-2:#2f8bfd;--pw-on-accent:#ffffff;
+  --pw-border:rgba(109,92,231,.17);--pw-header-bg:rgba(245,244,255,.72);
+  --pw-glow-1:rgba(124,108,255,.32);--pw-glow-2:rgba(64,163,255,.22);--pw-glow-3:rgba(255,122,182,.14);
+  --pw-head-a:#18163a;--pw-head-b:#5b48d8;--pw-scroll:#6d5ce7;
+  --pw-shadow:0 1px 2px rgba(24,22,58,.04),0 18px 44px -24px rgba(72,57,190,.38);
+  --pw-shadow-hover:0 2px 4px rgba(24,22,58,.05),0 28px 60px -24px rgba(72,57,190,.5);
+  --pw-card-title-size:22px;--pw-card-radius:22px;--pw-img-shadow:0 18px 44px -22px rgba(40,30,120,.45);
+  --pw-pre-shadow:0 12px 30px -18px rgba(40,30,120,.35);
+  --pw-font-body:"Inter","Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,"Myanmar Text","Noto Sans Myanmar",sans-serif;
+  --pw-font-head:"Inter","Segoe UI Variable Display","Segoe UI",system-ui,-apple-system,"Myanmar Text","Noto Sans Myanmar",sans-serif;
+  --pw-font-mono:ui-monospace,"Cascadia Code","SFMono-Regular",Consolas,"Myanmar Text",monospace;
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --pw-bg:#0b0d1d;--pw-surface:rgba(23,27,52,.78);--pw-surface-2:#1b2040;
+  --pw-text:#eef0ff;--pw-muted:#9aa1c7;--pw-accent:#a79bff;--pw-accent-2:#6fb4ff;--pw-on-accent:#0f0d24;
+  --pw-border:rgba(167,155,255,.17);--pw-header-bg:rgba(11,13,29,.7);
+  --pw-glow-1:rgba(124,108,255,.3);--pw-glow-2:rgba(50,130,246,.2);--pw-glow-3:rgba(236,72,153,.12);
+  --pw-head-a:#f2f3ff;--pw-head-b:#b9aeff;--pw-scroll:#a79bff;
+  --pw-shadow:0 1px 2px rgba(0,0,0,.35),0 18px 44px -24px rgba(0,0,0,.8);
+  --pw-shadow-hover:0 2px 6px rgba(0,0,0,.45),0 28px 60px -24px rgba(0,0,0,.9);
+  --pw-img-shadow:0 18px 44px -22px rgba(0,0,0,.85);
+  --pw-pre-shadow:0 12px 30px -18px rgba(0,0,0,.7);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --pw-bg:#0b0d1d;--pw-surface:rgba(23,27,52,.78);--pw-surface-2:#1b2040;
+    --pw-text:#eef0ff;--pw-muted:#9aa1c7;--pw-accent:#a79bff;--pw-accent-2:#6fb4ff;--pw-on-accent:#0f0d24;
+    --pw-border:rgba(167,155,255,.17);--pw-header-bg:rgba(11,13,29,.7);
+    --pw-glow-1:rgba(124,108,255,.3);--pw-glow-2:rgba(50,130,246,.2);--pw-glow-3:rgba(236,72,153,.12);
+    --pw-head-a:#f2f3ff;--pw-head-b:#b9aeff;--pw-scroll:#a79bff;
+    --pw-shadow:0 1px 2px rgba(0,0,0,.35),0 18px 44px -24px rgba(0,0,0,.8);
+    --pw-shadow-hover:0 2px 6px rgba(0,0,0,.45),0 28px 60px -24px rgba(0,0,0,.9);
+    --pw-img-shadow:0 18px 44px -22px rgba(0,0,0,.85);
+    --pw-pre-shadow:0 12px 30px -18px rgba(0,0,0,.7);
+  }
+}
+html{scrollbar-color:var(--pw-scroll) transparent}
+body{background-color:var(--pw-bg);background-image:radial-gradient(900px 480px at 10% -8%,var(--pw-glow-1),transparent 65%),radial-gradient(760px 440px at 96% -2%,var(--pw-glow-2),transparent 62%),radial-gradient(640px 420px at 50% 105%,var(--pw-glow-3),transparent 70%);background-attachment:fixed}
+.pw-header{box-shadow:0 10px 30px -24px rgba(40,30,120,.5)}
+.pw-brand-mark{background:linear-gradient(135deg,#7c6cff,#3d9bff);color:#fff;box-shadow:0 6px 16px -6px rgba(90,70,230,.8)}
+.pw-nav a[aria-current="page"]{color:var(--pw-accent);background:color-mix(in srgb,var(--pw-accent) 13%,transparent)}
+.pw-nav a:hover{background:color-mix(in srgb,var(--pw-accent) 9%,transparent)}
+.pw-theme{border-radius:50%;background:var(--pw-surface);backdrop-filter:blur(8px)}
+.pw-kicker{display:inline-flex;align-items:center;gap:8px;padding:5px 12px;border-radius:999px;border:1px solid var(--pw-border);background:var(--pw-surface);letter-spacing:.1em}
+.pw-kicker::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--pw-accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--pw-accent) 22%,transparent)}
+.pw-post .blog-post-head h1,.pw-index-head h1{background:linear-gradient(115deg,var(--pw-head-a) 15%,var(--pw-head-b) 85%);-webkit-background-clip:text;background-clip:text;color:transparent;letter-spacing:-.035em}
+.blog-post-head h1{font-size:clamp(36px,6.2vw,60px);line-height:1.06}
+.blog-meta{margin-top:20px}
+.pw-index .blog-list{grid-template-columns:repeat(auto-fit,minmax(300px,1fr));align-items:stretch}
+.pw-index .blog-empty{grid-column:1/-1}
+.blog-card{background:var(--pw-surface);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-radius:22px;padding:26px 26px 24px;overflow:hidden}
+.blog-card::before{content:"";position:absolute;left:26px;right:26px;top:0;height:3px;border-radius:0 0 4px 4px;background:linear-gradient(90deg,var(--pw-accent),var(--pw-accent-2));opacity:.85;transition:opacity .18s ease}
+.blog-card:hover::before{opacity:1}
+.blog-card-title{font-size:22px;font-weight:760}
+.blog-card-excerpt{font-size:15px}
+.blog-article a{font-weight:550}
+.blog-article blockquote{padding:12px 20px;border-left:0;border-radius:14px;background:color-mix(in srgb,var(--pw-accent) 8%,transparent);border:1px solid var(--pw-border)}
+.blog-article code{border-color:transparent;border-radius:7px}
+.blog-article pre{border-radius:16px;backdrop-filter:blur(8px)}
+.blog-article th,.blog-article td{border-color:var(--pw-border)}
+.pw-footer{background:linear-gradient(180deg,transparent,color-mix(in srgb,var(--pw-accent) 5%,transparent))}
+/* Sidebar */
+.pw-side-cta{border-radius:18px;background:linear-gradient(135deg,color-mix(in srgb,var(--pw-accent) 14%,var(--pw-surface)),var(--pw-surface) 65%);box-shadow:var(--pw-shadow);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.pw-side-cta:hover{border-color:var(--pw-accent);box-shadow:var(--pw-shadow-hover)}
+.pw-side-cta-ico{border-radius:50%;background:linear-gradient(135deg,#7c6cff,#3d9bff);color:#fff;box-shadow:0 6px 14px -6px rgba(90,70,230,.8)}
+.pw-side-card{border-radius:18px;background:var(--pw-surface);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:var(--pw-shadow)}
+.pw-side-title{color:var(--pw-accent)}
+.pw-side-links a[aria-current="page"]{background:color-mix(in srgb,var(--pw-accent) 13%,transparent);color:var(--pw-accent)}
+.pw-side-tag{background:color-mix(in srgb,var(--pw-accent) 10%,transparent);border-color:var(--pw-border);color:var(--pw-text)}
+.pw-side-tag:hover{background:var(--pw-accent);color:var(--pw-on-accent);border-color:var(--pw-accent)}
+.pw-side-mark{border-radius:50%;background:linear-gradient(135deg,#7c6cff,#3d9bff);color:#fff}
+
+</style>
+
+<script>try{var t=localStorage.getItem('pw-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+</head>
+<body data-pw-template="aurora">
+<a class="pw-skip" href="#pw-content">Skip to content</a>
+<header class="pw-header">
+  <div class="pw-header-in">
+    <a class="pw-brand" href="../../">
+      <span class="pw-brand-mark" aria-hidden="true">A</span>
+      <span class="pw-brand-name">Aung Ko Ko: Native Windows and Android apps</span>
+    </a>
+    <nav class="pw-nav" aria-label="Site">
+      <a class="pw-nav-home" href="../../">Main site</a>
+      <a href="../../blog/" aria-current="page">Blog</a>
+      <button type="button" class="pw-theme" id="pw-theme" aria-label="Switch color theme" title="Switch color theme">
+        <svg class="pw-ico-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+        <svg class="pw-ico-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      </button>
+    </nav>
+  </div>
+</header>
+<main class="pw-main" id="pw-content">
+<div class="pw-layout pw-layout-post">
+  <div class="pw-content-col">
+    <div class="pw-post">
+      <p class="pw-kicker"><a href="../../blog/">Blog</a></p>
+      <header class="blog-post-head">
+        <h1>App journey of 2026</h1>
+        <p class="blog-meta"><time datetime="2026-12-31T14:07:00+06:30">Dec 31, 2026</time></p>
+      </header>
+      <article class="blog-article" data-pw-date="2026-12-31T14:07:00+06:30" data-pw-tags=""><div _ngcontent-ng-c1826142187="" class="container"><message-content _ngcontent-ng-c1826142187="" _nghost-ng-c1141498580="" id="message-content-id-r_d728464f8883b5d9" class="ng-star-inserted"><div _ngcontent-ng-c1141498580="" inline-copy-host="" class="markdown markdown-main-panel md-content enable-luminous-fast-follows enable-updated-hr-color stronger tutor-markdown-rendering" id="model-response-message-contentr_d728464f8883b5d9" aria-busy="false" aria-live="polite" dir="ltr" style="--animation-duration: 400ms; --fade-animation-function: ease-out;"><p dir="ltr" data-path-to-node="0">Alright, feel free to skip this long post...</p><p dir="ltr" data-path-to-node="1">The first app was an <b>English-Myanmar Dictionary</b>. It started out as a little app that came together through trial and error. However, there were many things I wasn't satisfied with, so I made a list of notes and implemented all those features one by one. In the end, it became a Rust app, and it is now quite stable for everyday use. If you ask whether I am completely satisfied with it, it's just at a usable level; there is still plenty to fix and polish. I'll take my time to improve it later. Right now, I'm using it myself and keeping a list of any inconveniences or quirks I run into. In my view, there is no such thing as a perfect app; there is always something to add or improve.</p><p dir="ltr" data-path-to-node="2">The second app is <b>NetMon</b>, which I created to replace DU Meter, an app I had always used. DU Meter is a good app, but it became way too heavy on system resources, to the point where I was reluctant to even install it. So, I built NetMon to be a genuinely lightweight app. It's stable now, and there's nothing left to fix or tweak.</p><p dir="ltr" data-path-to-node="3">The third app is <b>CineLibrary</b>. This is an extremely useful app for people who love downloading, systematically organizing, collecting, and rewatching movies and TV shows. I tested over 50 existing media library apps, and none of them satisfied me. So, I created this app to pack all the features I wanted into something compact and snappy, where everything I need to do can be done quickly. You could say this is the app I had to add the most features to step-by-step. It's the kind of app whose true value you only realize once you actually start using it.</p><p dir="ltr" data-path-to-node="4">The fourth app came about completely unexpectedly. The story behind it is pretty wild. By habit, whenever I download a movie, I immediately rename it, create a folder with the release year, download subtitles if they're missing, and pull the metadata using MediaElch. I only let it go once everything is complete. So, it was no surprise that every movie I've ever downloaded was already neatly organized with full metadata. I did all of this manually using about four different apps. Doing it one movie at a time, I had the patience for it. The whole process had become second nature, so I barely had to think about it. That's why when I built CineLibrary, all my movies dropped right into the library cleanly and effortlessly. However, when I saw the collection of a friend who is a huge movie buff and collector, my head started spinning. He just threw whatever notes he wanted right into the folder names and saved them like that.</p><p dir="ltr" data-path-to-node="5">As it happened, I recommended CineLibrary to him, which inevitably meant we were facing the prospect of processing his entire movie collection one by one through a ton of steps. What were we going to do? At first, I wrote two PowerShell scripts for him to rename the files and sort them neatly into folders. But then, realizing the rest of the process would take months, I thought, "This won't do; other movie collectors are bound to run into the exact same problem." That's when I started building CineLibrary Essentials. Bring in as many downloaded movies and TV shows as you want, with whatever messy names they have; just toss them into CineLibrary Essentials, work a little magic, and it will automatically rename everything, create folders, organize them neatly, and fetch all the movie posters, actor photos, and NFO files. There's practically nothing left to do manually. And just like that, this app was completed too.</p><p dir="ltr" data-path-to-node="6">The 5th app is <b>Picasa Portable</b>. This one probably won't have many users, but feel free to download it if you want it.</p><p dir="ltr" data-path-to-node="7">The 6th app is MyNotebook, a note-taking app. I've packed it with features useful for Myanmar users. I don't want to overhype it; if you want it, just download it, try it out, and see its value for yourself.</p><p dir="ltr" data-path-to-node="8">For the 7th, 8th, 9th, and 10th apps, just download them and try them out to see their worth. I won't go into long explanations for them.</p><p dir="ltr" data-path-to-node="9">The 11th app, <b>Ayaan PDF</b>, is a long story; it took about 6 months to build. Only people who have actually tried editing Burmese text in a PDF will truly appreciate the value of Ayaan PDF. Otherwise, no matter how much I explain it, it's hard to understand, and the backstory is so long I don't even want to try explaining it all here. For those who are genuinely interested and want to read about it in depth, there is a long article:</p><p dir="ltr" data-path-to-node="10"><response-element class="no-md" ng-version="0.0.0-PLACEHOLDER" _nghost-ng-c4012595361=""><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><link-block _ngcontent-ng-c4012595361="" _nghost-ng-c3402787567="" class="ng-star-inserted"><!----><!----><!----><a _ngcontent-ng-c3402787567="" target="_blank" rel="noopener" externallink="" _nghost-ng-c894136794="" jslog="197247;track:generic_click,impression,attention;BardVeMetadataKey:W1sicl9kNzI4NDY0Zjg4ODNiNWQ5IiwiY19jNjQ2ZTE5MDk4MjExMzYxIixudWxsLCJyY185OGYyOTJiODI0MTcwODdiIixudWxsLG51bGwsImVuIixudWxsLDEsbnVsbCxudWxsLDEsMV0sbnVsbCxudWxsLG51bGwsbnVsbCxudWxsLG51bGwsbnVsbCxudWxsLG51bGwsbnVsbCxudWxsLG51bGwsbnVsbCxudWxsLG51bGwsbnVsbCxudWxsLG51bGwsbnVsbCxudWxsLG51bGwsbnVsbCxudWxsLG51bGwsbnVsbCxudWxsLG51bGwsbnVsbCxudWxsLG51bGwsbnVsbCxudWxsLG51bGwsbnVsbCxudWxsLG51bGwsbnVsbCxudWxsLG51bGwsbnVsbCxudWxsLG51bGwsbnVsbCxudWxsLG51bGwsbnVsbCxudWxsLG51bGwsbnVsbCxudWxsLG51bGwsbnVsbCxudWxsLG51bGwsbnVsbCxudWxsLG51bGwsbnVsbCxudWxsLG51bGwsbnVsbCxudWxsLG51bGwsbnVsbCxudWxsLG51bGwsbnVsbCxudWxsLG51bGwsbnVsbCxudWxsLG51bGwsbnVsbCxudWxsLG51bGwsbnVsbCxbImh0dHBzOi8vYXVuZ2tva29tbS5naXRodWIuaW8vYmxvZy9heWFhbi1wZGYtYW5kLXRoZS1lbmdpbmVlcmluZy1vZi1pbi1wbGFjZS1jb21wbGV4LXNjcmlwdC1wZGYtZWRpLyJdXQ==" href="https://aungkokomm.github.io/blog/ayaan-pdf-and-the-engineering-of-in-place-complex-script-pdf-edi/" class="ng-star-inserted" data-hveid="0" decode-data-ved="1" data-ved="0CAAQ_4QMahcKEwj__cLjlIKZAxUAAAAAHQAAAAAQZg">https://aungkokomm.github.io/blog/ayaan-pdf-and-the-engineering-of-in-place-complex-script-pdf-edi/</a><!----></link-block><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----></response-element></p><p dir="ltr" data-path-to-node="11">👆 Go read it over there. That's also a long article researched with AI, so just ask an AI to summarize it for you and read that.</p><p dir="ltr" data-path-to-node="12">There's a huge backstory to making it. The "Add Text" feature alone took about a month. Once I got it working, I wanted people to be able to use it, so I submitted it to public platforms. Out of all of them, one major player actually adopted it. Because of an NDA, I haven't been able to tell anyone about it. Anyone who actually uses it will know when they see it working, and that's all I can say.</p><p dir="ltr" data-path-to-node="13">After finishing Add Text, I wasn't satisfied yet and reached for in-place editing. While adding new text worked out fine, in-place editing of existing text turned into an absolute nightmare. Nevertheless, by using a recovery method for Burmese (a complex script) to make editing possible, and then individually mapping various Unicode fonts, I managed to get quite a lot of fonts working. Is it perfect? Not yet. Still, I can proudly boast that editing Burmese text in PDFs is now possible!</p><p dir="ltr" data-path-to-node="14">Let's move on to the 12th app: <b>Aryan eBook Library</b>. You might say, "Hey, Calibre Ebook Library already exists!" Sure, and I've been using it ever since it first came out. Lately, though, it got so frustrating to the point of being unusable, so I searched for a good replacement library. When I couldn't find one, I just built my own to suit my taste. What makes it special is that I took the already-stable core from CineLibrary, used Ayaan PDF's <code data-path-to-node="14" data-index-in-node="447">render_core</code>, and integrated all the dictionaries I had built, solving almost every single hassle I personally face when reading. To be completely honest, it's only after building Aryan eBook Library that reading on a PC became smooth enough for me to actually get back into reading. As for the Android version, stay tuned...</p><p dir="ltr" data-path-to-node="15">After 12 comes 13: <b>Myanmar Spelling</b>. I don't think this one needs much explanation. Those who need it know its value. There's an Android app for it too.</p><p dir="ltr" data-path-to-node="16">Number 14 is the <b>English-Myanmar Dictionary</b> I mentioned at the beginning, the one written in Rust. There's an Android app for it as well. Hardly anyone uses apps like this nowadays, but grab it if you need it. And just like that, 2026 is over. The next update might come out around mid-2027, or it could take even longer. It already took about 9 months from the start, and I'll be putting another 6+ months into it. Oh well, an app like a dictionary is never really "finished" anyway...</p><p dir="ltr" data-path-to-node="17">All of these apps are uploaded at:
+<response-element class="no-md" ng-version="0.0.0-PLACEHOLDER" _nghost-ng-c4012595361=""><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><link-block _ngcontent-ng-c4012595361="" _nghost-ng-c3402787567="" class="ng-star-inserted"><!----><!----><!----><a _ngcontent-ng-c3402787567="" target="_blank" rel="noopener" externallink="" _nghost-ng-c894136794="" jslog="197247;track:generic_click,impression,attention;BardVeMetadataKey:W1sicl9kNzI4NDY0Zjg4ODNiNWQ5IiwiY19jNjQ2ZTE5MDk4MjExMzYxIixudWxsLCJyY185OGYyOTJiODI0MTcwODdiIixudWxsLG51bGwsImVuIixudWxsLDEsbnVsbCxudWxsLDEsMV0sbnVsbCxudWxsLG51bGwsbnVsbCxudWxsLG51bGwsbnVsbCxudWxsLG51bGwsbnVsbCxudWxsLG51bGwsbnVsbCxudWxsLG51bGwsbnVsbCxudWxsLG51bGwsbnVsbCxudWxsLG51bGwsbnVsbCxudWxsLG51bGwsbnVsbCxudWxsLG51bGwsbnVsbCxudWxsLG51bGwsbnVsbCxudWxsLG51bGwsbnVsbCxudWxsLG51bGwsbnVsbCxudWxsLG51bGwsbnVsbCxudWxsLG51bGwsbnVsbCxudWxsLG51bGwsbnVsbCxudWxsLG51bGwsbnVsbCxudWxsLG51bGwsbnVsbCxudWxsLG51bGwsbnVsbCxudWxsLG51bGwsbnVsbCxudWxsLG51bGwsbnVsbCxudWxsLG51bGwsbnVsbCxudWxsLG51bGwsbnVsbCxudWxsLG51bGwsbnVsbCxudWxsLG51bGwsbnVsbCxudWxsLG51bGwsbnVsbCxbImh0dHBzOi8vYXVuZ2tva29tbS5naXRodWIuaW8vIl1d" href="https://aungkokomm.github.io/" class="ng-star-inserted" data-hveid="0" decode-data-ved="1" data-ved="0CAAQ_4QMahcKEwj__cLjlIKZAxUAAAAAHQAAAAAQZw">https://aungkokomm.github.io/</a><!----></link-block><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----></response-element>
+Free of charge, no ads. Feel free to grab whatever you need...<br><br></p><table><thead><tr><th align="right">No.</th>	<th>Release Date</th>	<th>Application</th></tr></thead>
+<tbody><tr><td align="right">1</td>	<td>March 6, 2026</td>	<td>AKK English–Myanmar Dictionary</td></tr>
+<tr><td align="right">2</td>	<td>April 17, 2026</td>	<td>NetMon</td></tr>
+<tr><td align="right">3</td>	<td>April 19, 2026</td>	<td>CineLibrary</td></tr>
+<tr><td align="right">4</td>	<td>May 3, 2026</td>	<td>CineLibrary Essentials (CLE)</td></tr>
+<tr><td align="right">5</td>	<td>May 27, 2026</td>	<td>Picasa Portable for Windows 11</td></tr>
+<tr><td align="right">6</td>	<td>June 16, 2026</td>	<td>MyNotebook</td></tr>
+<tr><td align="right">7</td>	<td>June 20, 2026</td>	<td>Bucket</td></tr>
+<tr><td align="right">8</td>	<td>June 26, 2026</td>	<td>PocketReader</td></tr>
+<tr><td align="right">9</td>	<td>July 3, 2026</td>	<td>RightClick+</td></tr>
+<tr><td align="right">10</td>	<td>July 6, 2026</td>	<td>ThinkPad Toolbox</td></tr>
+<tr><td align="right">11</td>	<td>September 19, 2026</td>	<td>Ayaan PDF</td></tr>
+<tr><td align="right">12</td>	<td>September 27, 2026</td>	<td>Aryan eBook Library</td></tr>
+<tr><td align="right">13</td>	<td>December 5, 2026</td>	<td>Myanmar Spelling</td></tr>
+<tr><td align="right">14</td>	<td>December 6, 2026</td>	<td>English ⇄ Myanmar Dictionary</td></tr>
+<tr><td align="right">15</td>	<td>December 31, 2026</td>	<td>????? It is surprise! Will release soon! Hint? This article I am writing it it!</td></tr></tbody></table><p dir="ltr" data-path-to-node="18">In 2027, may "Jabu" <i data-path-to-node="18" data-index-in-node="20">(slang for the military junta)</i> finally be finished. May you all be safe from all its harms and have a smooth year ahead.</p></div><!----></message-content><!----><!----></div></article>
+      <p class="blog-back"><a href="../../blog/">← All posts</a></p>
+    </div>
+  </div>
+  <aside class="pw-sidebar" aria-label="Blog sidebar">
+    <a class="pw-side-cta" href="../../">
+      <span class="pw-side-cta-ico" aria-hidden="true">←</span>
+      <span class="pw-side-cta-text"><span class="pw-side-cta-label">Back to main site</span><span class="pw-side-cta-name">Aung Ko Ko: Native Windows and Android apps</span></span>
+    </a>
+    <nav class="pw-side-card pw-side-nav" aria-label="Blog">
+      <p class="pw-side-title">Blog</p>
+      <ul class="pw-side-links">
+        <li><a href="../../blog/">All posts</a></li>
+      </ul>
+    </nav>
+    <section class="pw-side-card pw-side-recent" aria-label="Recent posts">
+      <p class="pw-side-title">Recent posts</p>
+      <ol class="pw-side-posts">
+        <li><a href="../../blog/ayaan-pdf-and-the-engineering-of-in-place-complex-script-pdf-edi/">Ayaan PDF and the Engineering of In-Place Complex Script PDF Editing</a><time datetime="2026-12-31T16:41:03+06:30">Dec 31, 2026</time></li>
+        <li><a href="../../blog/cinelibrary-essentials-the-problem-i-didn-t-know-i-had/">CineLibrary Essentials: The Problem I Didn’t Know I Had</a><time datetime="2026-12-31T16:35:29+06:30">Dec 31, 2026</time></li>
+      </ol>
+    </section>
+    <div class="pw-side-card pw-side-about">
+      <span class="pw-side-mark" aria-hidden="true">A</span>
+      <p>Notes and articles from <strong>Aung Ko Ko: Native Windows and Android apps</strong>.</p>
+    </div>
+  </aside>
+  </div>
+</main>
+<footer class="pw-footer">
+  <div class="pw-footer-in">
+    <span>© 2027 Aung Ko Ko: Native Windows and Android apps</span>
+    <nav aria-label="Footer"><a href="../../">Home</a> · <a href="../../blog/">Blog</a></nav>
+  </div>
+</footer>
+<script>
+(function(){var b=document.getElementById('pw-theme');if(!b)return;b.addEventListener('click',function(){var r=document.documentElement;var cur=r.getAttribute('data-theme');var dark=cur==='dark'||cur==='light'?cur==='dark':!!(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches);var next=dark?'light':'dark';r.setAttribute('data-theme',next);try{localStorage.setItem('pw-theme',next)}catch(e){}b.setAttribute('aria-label',next==='dark'?'Switch to light theme':'Switch to dark theme')})})();
+</script>
+</body>
+</html>
